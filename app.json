@@ -4,11 +4,11 @@
     "slug": "MADIASSIST",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./src/assets/WhatsApp Image 2025-11-03 at 4.55.31 PM.jpeg",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./src/assets/WhatsApp Image 2025-11-03 at 4.55.31 PM.jpeg",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
