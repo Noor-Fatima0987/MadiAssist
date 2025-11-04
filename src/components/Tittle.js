@@ -24,7 +24,8 @@ const style= StyleSheet.create({
 
        fontSize:50,
        fontWeight:'bold',
-       color:'#001F87',
+    //    color:'#001F87',
+    color:'#180991ff',
     // color:'white',
        justifyContent:'center',
        alignItems:'center',

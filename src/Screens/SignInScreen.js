@@ -1,5 +1,4 @@
 import { View ,Text ,StyleSheet,TextInput,Pressable} from "react-native";
-import {LinearGradient } from 'expo-linear-gradient';
 
 function SignInScreen ({navigation}){
 
@@ -9,12 +8,6 @@ function SignInScreen ({navigation}){
     }
 
     return(
-      <LinearGradient
-        colors={['#3966f9ff', '#4A90E2', '#b3dbf8ff']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{ flex: 1}}
-      >
          <View style={styles.container}>
             <Text style={styles.title}>Sign In</Text>
 
@@ -40,8 +33,7 @@ function SignInScreen ({navigation}){
           <Text style={styles.signupText}>Sign Up</Text>
           </Text>
          </View>
-    </LinearGradient>
-  );
+    );
 }
 
 export default SignInScreen;

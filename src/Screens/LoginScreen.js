@@ -1,19 +1,15 @@
 import React, { useState } from "react";
-import { LinearGradient } from "expo-linear-gradient";
 import {
   View,
   Text,
   TextInput,
   Pressable,
   StyleSheet,
-  Alert,
   FlatList,
   Modal,
-  ScrollView,
 } from "react-native";
 
 function SignUpScreen({ navigation }) {
-  
   const [fullName, setFullName] = useState("");
   const [userName, setUserName] = useState("");
   const [gender, setGender] = useState("");
@@ -33,41 +29,40 @@ function SignUpScreen({ navigation }) {
   const [age, setAge] = useState("");
   const [medicalHistory, setMedicalHistory] = useState("");
 
-  function handleCreateAccount() {
-    if (
-      !fullName.trim() ||
-      !userName.trim() ||
-      !gender.trim() ||
-      !role.trim() ||
-      !password.trim() ||
-      !confirmPassword.trim() ||
-      !cnic.trim() ||
-      !contactNumber.trim() ||
-      !address.trim()
-    ) {
-      Alert.alert("Error", "Please fill all fields before creating account.");
-      return;
-    }
+  // Validation states
+  const [errors, setErrors] = useState({});
 
-    if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match!");
-      return;
-    }
+  const handleCreateAccount = () => {
+    const newErrors = {};
 
-    if (role === "doctor" && (!specialization || !licenseNo)) {
-      Alert.alert("Error", "Please fill all Doctor fields.");
-      return;
-    }
+    if (!fullName.trim()) newErrors.fullName = "Full name is required";
+    if (!contactNumber.trim()) newErrors.contactNumber = "Contact number is required";
+    else if (contactNumber.length !== 11)
+      newErrors.contactNumber = "Contact number must be 11 digits";
 
-    if (role === "patient" && (!age || !medicalHistory)) {
-      Alert.alert("Error", "Please fill all Patient fields.");
-      return;
-    }
+    if (!cnic.trim()) newErrors.cnic = "CNIC is required";
+    else if (cnic.length !== 13) newErrors.cnic = "CNIC must be 11 digits";
 
-    // Navigate based on role
-    if (role === "doctor") navigation.navigate("mainDoctorApp");
-    else navigation.navigate("mainPatientApp");
-  }
+    if (!role.trim()) newErrors.role = "Please select your role";
+
+    if (!password.trim()) newErrors.password = "Password is required";
+    else if (password.length < 8)
+      newErrors.password = "Password must be at least 8 characters";
+
+    if (!confirmPassword.trim())
+      newErrors.confirmPassword = "Please confirm your password";
+    else if (confirmPassword !== password)
+      newErrors.confirmPassword = "Passwords do not match";
+
+    if (!address.trim()) newErrors.address = "Address is required";
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      if (role === "doctor") navigation.navigate("mainDoctorApp");
+      else navigation.navigate("mainPatientApp");
+    }
+  };
 
   const handleSelectRole = (selectedRole) => {
     setRole(selectedRole);
@@ -81,6 +76,7 @@ function SignUpScreen({ navigation }) {
       placeholder: "Enter your full name",
       value: fullName,
       onChange: setFullName,
+      required: true,
     },
     {
       key: "userName",
@@ -95,6 +91,7 @@ function SignUpScreen({ navigation }) {
       placeholder: "Enter your contact number",
       value: contactNumber,
       onChange: setContactNumber,
+      required: true,
     },
     {
       key: "gender",
@@ -109,8 +106,9 @@ function SignUpScreen({ navigation }) {
       placeholder: "Enter your CNIC (without dashes)",
       value: cnic,
       onChange: setCnic,
+      required: true,
     },
-    { key: "roleModal", label: "Select Role" },
+    { key: "roleModal", label: "Select Role", required: true },
     ...(role === "doctor"
       ? [
           {
@@ -119,6 +117,7 @@ function SignUpScreen({ navigation }) {
             placeholder: "Enter your specialization",
             value: specialization,
             onChange: setSpecialization,
+            required: true,
           },
           {
             key: "licenseNo",
@@ -126,6 +125,7 @@ function SignUpScreen({ navigation }) {
             placeholder: "Enter your license number",
             value: licenseNo,
             onChange: setLicenseNo,
+            required: true,
           },
         ]
       : []),
@@ -137,6 +137,7 @@ function SignUpScreen({ navigation }) {
             placeholder: "Enter your age",
             value: age,
             onChange: setAge,
+            required: true,
           },
           {
             key: "medicalHistory",
@@ -145,6 +146,7 @@ function SignUpScreen({ navigation }) {
             value: medicalHistory,
             onChange: setMedicalHistory,
             multiline: true,
+            required: true,
           },
         ]
       : []),
@@ -155,6 +157,7 @@ function SignUpScreen({ navigation }) {
       value: password,
       onChange: setPassword,
       secureTextEntry: true,
+      required: true,
     },
     {
       key: "confirmPassword",
@@ -163,6 +166,7 @@ function SignUpScreen({ navigation }) {
       value: confirmPassword,
       onChange: setConfirmPassword,
       secureTextEntry: true,
+      required: true,
     },
     {
       key: "address",
@@ -171,99 +175,138 @@ function SignUpScreen({ navigation }) {
       value: address,
       onChange: setAddress,
       multiline: true,
+      required: true,
     },
   ];
 
   return (
-    <LinearGradient
-      colors={['#3966f9ff', '#4A90E2', '#b3dbf8ff']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={{ flex: 1 }}
-    >
-      <View style={styles.container}>
-        <Text style={styles.title}>Create Account</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Create Account</Text>
 
-        <FlatList
-          data={formFields}
-          keyExtractor={(item) => item.key}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => {
-            if (item.key === "roleModal") {
-              return (
-                <View style={styles.fieldContainer}>
-                  <Text style={styles.label}>{item.label}</Text>
-                  <Pressable
-                    style={styles.roleBox}
-                    onPress={() => setModalVisible(true)}
-                  >
-                    <Text style={styles.roleText}>
-                      {role
-                        ? role.charAt(0).toUpperCase() + role.slice(1)
-                        : "Choose Role"}
-                    </Text>
-                  </Pressable>
-
-                  {/* Modal */}
-                  <Modal
-                    visible={modalVisible}
-                    transparent={true}
-                    animationType="fade"
-                    onRequestClose={() => setModalVisible(false)}
-                  >
-                    <View style={styles.modalOverlay}>
-                      <View style={styles.modalContainer}>
-                        <Text style={styles.modalTitle}>Select Your Role</Text>
-
-                        <Pressable
-                          style={styles.option}
-                          onPress={() => handleSelectRole("doctor")}
-                        >
-                          <Text style={styles.optionText}>Doctor</Text>
-                        </Pressable>
-
-                        <Pressable
-                          style={styles.option}
-                          onPress={() => handleSelectRole("patient")}
-                        >
-                          <Text style={styles.optionText}>Patient</Text>
-                        </Pressable>
-
-                        <Pressable
-                          style={styles.cancelButton}
-                          onPress={() => setModalVisible(false)}
-                        >
-                          <Text style={styles.cancelText}>Cancel</Text>
-                        </Pressable>
-                      </View>
-                    </View>
-                  </Modal>
-                </View>
-              );
-            }
-
+      <FlatList
+        data={formFields}
+        keyExtractor={(item) => item.key}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => {
+          if (item.key === "roleModal") {
             return (
               <View style={styles.fieldContainer}>
-                <Text style={styles.label}>{item.label}</Text>
-                <TextInput
-                  placeholder={item.placeholder}
-                  style={[styles.input, item.multiline && { height: 80 }]}
-                  value={item.value}
-                  onChangeText={item.onChange}
-                  secureTextEntry={item.secureTextEntry}
-                  multiline={item.multiline}
-                />
+                <Text style={styles.label}>
+                  {item.label}
+                  {item.required && <Text style={styles.required}> *</Text>}
+                </Text>
+
+                <Pressable
+                  style={styles.roleBox}
+                  onPress={() => setModalVisible(true)}
+                >
+                  <Text style={styles.roleText}>
+                    {role
+                      ? role.charAt(0).toUpperCase() + role.slice(1)
+                      : "Choose Role"}
+                  </Text>
+                </Pressable>
+
+                {errors.role && <Text style={styles.error}>{errors.role}</Text>}
+
+                <Modal
+                  visible={modalVisible}
+                  transparent={true}
+                  animationType="fade"
+                  onRequestClose={() => setModalVisible(false)}
+                >
+                  <View style={styles.modalOverlay}>
+                    <View style={styles.modalContainer}>
+                      <Text style={styles.modalTitle}>Select Your Role</Text>
+
+                      <Pressable
+                        style={styles.option}
+                        onPress={() => handleSelectRole("doctor")}
+                      >
+                        <Text style={styles.optionText}>Doctor</Text>
+                      </Pressable>
+
+                      <Pressable
+                        style={styles.option}
+                        onPress={() => handleSelectRole("patient")}
+                      >
+                        <Text style={styles.optionText}>Patient</Text>
+                      </Pressable>
+
+                      <Pressable
+                        style={styles.cancelButton}
+                        onPress={() => setModalVisible(false)}
+                      >
+                        <Text style={styles.cancelText}>Cancel</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                </Modal>
               </View>
             );
-          }}
-          ListFooterComponent={
+          }
+
+          return (
+            <View style={styles.fieldContainer}>
+              <Text style={styles.label}>
+                {item.label}
+                {item.required && <Text style={styles.required}> *</Text>}
+              </Text>
+              <TextInput
+                placeholder={item.placeholder}
+                placeholderTextColor="#2c1ca4ff" 
+                style={[styles.input, item.multiline && { height: 80 }]}
+                value={item.value}
+                onChangeText={item.onChange}
+                secureTextEntry={item.secureTextEntry}
+                multiline={item.multiline}
+                keyboardType={
+                  item.key === "contactNumber" || item.key === "cnic"
+                    ? "numeric"
+                    : "default"
+                }
+              />
+              {errors[item.key] && (
+                <Text style={styles.error}>{errors[item.key]}</Text>
+              )}
+              {item.key === "confirmPassword" &&
+                confirmPassword.length > 0 &&
+                password.length > 0 && (
+                  <Text
+                    style={[
+                      styles.matchText,
+                      {
+                        color:
+                          confirmPassword === password ? "green" : "red",
+                      },
+                    ]}
+                  >
+                    {confirmPassword === password
+                      ? "Password match ✅"
+                      : "Password not match ❌"}
+                  </Text>
+                )}
+            </View>
+          );
+        }}
+        ListFooterComponent={
+          <>
+           <Text style={styles.signInText}>
+              You already have an account?{" "}
+              <Text
+                style={styles.signInLink}
+                onPress={() => navigation.navigate("SignIn")}
+              >
+                (Sign In)
+              </Text>
+            </Text>
             <Pressable style={styles.button} onPress={handleCreateAccount}>
               <Text style={styles.buttonText}>Create Account</Text>
             </Pressable>
-          }
-        />
-      </View>
-    </LinearGradient>
+          </>
+        }
+      />
+    </View>
   );
 }
 
@@ -272,41 +315,52 @@ export default SignUpScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // backgroundColor: "#f9f9ff",
     padding: 20,
-    // paddingTop: 10,
   },
   title: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#001F87",
+    color: "#180991ff",
     textAlign: "center",
     marginBottom: 20,
   },
   fieldContainer: {
     marginBottom: 15,
   },
+  placeHolder:{
+    color:"yellow",
+  },
   label: {
     fontSize: 16,
-    color: "#333",
+    color: "#180991ff",
     marginBottom: 5,
     fontWeight: "500",
+  },
+  required: {
+    color: "red",
   },
   input: {
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 10,
     padding: 12,
-    backgroundColor: '#bcd3f9ff'  ,
     fontSize: 16,
-    color: "#001F87",
+    color: "#180991ff",
+  },
+  error: {
+    color: "red",
+    fontSize: 13,
+    marginTop: 4,
+  },
+  matchText: {
+    fontSize: 13,
+    marginTop: 4,
   },
   roleBox: {
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 10,
     padding: 12,
-backgroundColor: '#bcd3f9ff'  ,
     elevation: 3,
   },
   roleText: {
@@ -354,12 +408,12 @@ backgroundColor: '#bcd3f9ff'  ,
     fontWeight: "bold",
   },
   button: {
-    backgroundColor: "#3f5ec1ff",
+    backgroundColor: "#180991ff",
     paddingVertical: 12,
     borderRadius: 10,
     alignItems: "center",
     marginTop: 10,
-    marginBottom: 40,
+    marginBottom: 10,
     elevation: 2,
   },
   buttonText: {
@@ -367,4 +421,15 @@ backgroundColor: '#bcd3f9ff'  ,
     fontSize: 18,
     fontWeight: "bold",
   },
+  signInText: {
+    textAlign: "center",
+    marginTop: 10,
+    fontSize: 15,
+    color: "#333",
+  },
+  signInLink: {
+    color: "#180991ff",
+    fontWeight: "bold",
+  },
 });
+

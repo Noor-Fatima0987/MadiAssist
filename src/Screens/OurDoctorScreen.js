@@ -1,24 +1,15 @@
 import React from "react";
 import { View, Text, Image, FlatList, StyleSheet } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { doctorData } from '../data/Doctordata'
 
 function OurDoctorScreen() {
   return (
-    <LinearGradient
-      colors={['#3966f9ff', '#4A90E2', '#b3dbf8ff']}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={{ flex: 1,padding:20}}
-    >
-      {/* <Text style={styles.title}>Our Doctors</Text> */}
-
+    <View style={{padding:15}}>
       <FlatList
         data={doctorData}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.card}>
-            {/* <Image source={{ uri: item.image }} style={styles.image} /> */}
             <View style={styles.info}>
               <Text style={styles.name}>{item.name}</Text>
               <Text style={styles.spec}>{item.specialization}</Text>
@@ -30,7 +21,7 @@ function OurDoctorScreen() {
           </View>
         )}
       />
-    </LinearGradient>
+      </View>
   );
 }
 
@@ -68,7 +59,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#001F87",
+    color: "#180991ff",
   },
   spec: {
     fontSize: 16,

@@ -23,34 +23,26 @@ const Drawer = createDrawerNavigator();
 export default function App() {
   function MainDoctorApp(){
     return(
-        // <NavigationContainer>
-          <Drawer.Navigator screenOptions={{
-           headerStyle:{
-            backgroundColor:'#3966f9ff'
-           }
-         }} >
+          <Drawer.Navigator screenOptions={{ 
+             headerTintColor: '#180991ff',
+          }} >
             <Drawer.Screen name="DoctorDashboard" component={DoctorDashboardScreen}/>
             <Drawer.Screen name="profile" component={profile}/>
             <Drawer.Screen name="setting" component={setting}/>
          </Drawer.Navigator>
-        // </NavigationContainer>
     )
 
   }
 
   function MainPatienApp(){
     return(
-        // <NavigationContainer>
-          <Drawer.Navigator screenOptions={{
-           headerStyle:{
-            backgroundColor:'#3966f9ff'
-           }, 
-         }} >
+          <Drawer.Navigator screenOptions={{ 
+             headerTintColor: '#180991ff',
+          }} >
             <Drawer.Screen name="PatientDashboard" component={PatientDashboard}/>
             <Drawer.Screen name="profile" component={profile}/>
             <Drawer.Screen name="setting" component={setting}/>
          </Drawer.Navigator>
-        // </NavigationContainer>
     )
 
   }
@@ -58,36 +50,31 @@ export default function App() {
     <>
      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
        <NavigationContainer>
-         <Stack.Navigator screenOptions={{
-           headerStyle:{
-            backgroundColor:'#3966f9ff'
-           },
+         <Stack.Navigator 
+         screenOptions={{
            headerBackTitleVisible: false, 
-         }} >
+           headerBackTitle: '',
+           headerTintColor: '#180991ff',
+         }} > 
             <Stack.Screen 
               name="Main" 
               component={MainScreen}
               options={{
                 headerShown: false,
+                headerBackTitle: 'back',
               }}
             />
             <Stack.Screen name="OurDoctor" component={OurDoctorScreen} 
             options={{
-              headerBackTitleVisible: false,
-              headerBackTitle: '',
-              headerTintColor: 'white'
+              headerBackTitle: 'back',
               }}/>
-            {/* <Stack.Screen name="PatientDashboard" component={PatientDashboard} /> */}
-            {/* <Stack.Screen name="DoctorDashboard" component={DoctorDashboardScreen} /> */}
             <Stack.Screen name="SignUp" component={LoginScreen} 
                options={{headerBackTitleVisible: false,
-                 headerBackTitle: '',
-                 headerTintColor: 'white'
+                 headerBackTitle: 'back',
               }}/>
             <Stack.Screen name="SignIn" component={SignInScreen} 
             options={{headerBackTitleVisible: false,
-               headerBackTitle: '',
-               headerTintColor: 'white'
+               headerBackTitle: 'back',
                }}/>
             <Stack.Screen 
              name="mainDoctorApp"
@@ -110,7 +97,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
   },

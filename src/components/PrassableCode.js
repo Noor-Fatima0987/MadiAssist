@@ -13,7 +13,7 @@ function PrassableCode ({ children, onPress ,textStyle,mainStyle}) {
         android_ripple={{ color: "#1336a9ff", foreground: true }}
       >
         <View style={[styles.buttonOuterStyle,mainStyle]}>
-          <Text style={[styles.textStyle,textStyle]}>{children}</Text>
+          <Text style={[styles.textStyle,textStyle,mainStyle]}>{children}</Text>
         </View>
       </Pressable>
       </View>
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   textStyle: {
     // borderRadius: 15,
     textAlign: "center",
-    color:'#001F87',
+    color:'white',
     fontSize:20,        
   },
   pressed: {
