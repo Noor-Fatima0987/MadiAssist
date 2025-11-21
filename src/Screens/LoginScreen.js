@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useContext } from "react";
 import {
   View,
   Text,
@@ -8,8 +8,11 @@ import {
   FlatList,
   Modal,
 } from "react-native";
+import { UserContext } from "../../store/context/UserContext";
+
 
 function SignUpScreen({ navigation }) {
+  const { saveUser } = useContext(UserContext);
   const [fullName, setFullName] = useState("");
   const [userName, setUserName] = useState("");
   const [gender, setGender] = useState("");
@@ -59,6 +62,22 @@ function SignUpScreen({ navigation }) {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
+      const userData = {
+      fullName,
+      userName,
+      gender,
+      role,
+      cnic,
+      contactNumber,
+      address,
+      password,
+      specialization,
+      licenseNo,
+      age,
+      medicalHistory,
+    };
+     saveUser(userData);
+
       if (role === "doctor") navigation.navigate("mainDoctorApp");
       else navigation.navigate("mainPatientApp");
     }
@@ -212,7 +231,7 @@ function SignUpScreen({ navigation }) {
                 <Modal
                   visible={modalVisible}
                   transparent={true}
-                  animationType="fade"
+                  // animationType="fade"
                   onRequestClose={() => setModalVisible(false)}
                 >
                   <View style={styles.modalOverlay}>
@@ -361,10 +380,10 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     borderRadius: 10,
     padding: 12,
-    elevation: 3,
+    // elevation: 3,
   },
   roleText: {
-    fontSize: 16,
+    fontSize: 16, 
     color: "#001F87",
   },
   modalOverlay: {

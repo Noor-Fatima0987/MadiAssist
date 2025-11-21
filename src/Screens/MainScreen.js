@@ -27,7 +27,7 @@ function MainScreen ({navigation}){
             <View style={{flex:0.3,flexDirection:'row',justifyContent:"space-between",}}>
                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                        <Image
-                        source={require("../../src/assets/WhatsApp Image 2025-11-03 at 4.55.31 PM.jpeg")} 
+                        source={require("../../src/assets/madiassist.jpeg")} 
                           style={{ width: 70, height: 80, marginRight: 10 }}
                           resizeMode="contain"
                         />
@@ -55,12 +55,11 @@ function MainScreen ({navigation}){
            </View>
 
            <View style={style.contenContainer}>
-            <View style={{flex:1,margin:'10%'}}>
+            <View style={{flex:1,margin:30}}>
                <Text style={{fontSize:20,justifyContent:'center',color:'#2c1ca4ff',textAlign:'center'}}>
-                   Your online doctor appointment
-                   System. Now you can book appoints
-                   with doctors easily and quickly from
-                   home. No long waits. No phone cells.
+                   MediAssist is a smart and reliable healthcare platform designed to connect patients 
+                   and doctors seamlessly.Manage appointments, access medical records, receive prescriptions, and stay updated
+                   with your health—all in one simple and secure app.
                </Text>
             </View>
            </View>

@@ -17,8 +17,9 @@ const style= StyleSheet.create({
         paddingVertical: Platform.OS === "android" ? 5 : 0,
         // backgroundColor:'#83d01fff'
 
-    //   flex:1,
+         //   flex:1,
     //   backgroundColor:'yellow',
+    // color:'#5312eaff'
     },
     textStyle:{
 

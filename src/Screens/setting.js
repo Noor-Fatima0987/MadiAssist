@@ -1,7 +1,7 @@
 import { View ,Text ,StyleSheet} from "react-native";
 import {LinearGradient } from 'expo-linear-gradient';
 
-function settingScreen (){
+function SettingScreen (){
     return(
      <View>
             <Text>setting Screen</Text>
@@ -9,4 +9,4 @@ function settingScreen (){
     );
 }
 
-export default settingScreen;
+export default SettingScreen;

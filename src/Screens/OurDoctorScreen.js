@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: "row",
-    backgroundColor: "#bcd3f9ff",
+    backgroundColor: "#180991ff",
     borderRadius: 15,
     padding: 10,
     marginVertical: 8,
@@ -59,15 +59,15 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#180991ff",
+    color: "white",
   },
   spec: {
     fontSize: 16,
-    color: "#2196F3",
+    color: "white",
   },
   detail: {
     fontSize: 14,
-    color: "#333",
+    color: "white",
   },
 });
 
